@@ -1,0 +1,58 @@
+{
+    "version": 8,
+    "configurePresets": [
+        {
+            "name": "release-linux-x64-gcc",
+            "displayName": "release-linux-x64-gcc",
+            "description": "",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/bin/${presetName}",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_C_COMPILER": "gcc",
+                "CMAKE_CXX_COMPILER": "g++",
+                "CMAKE_INSTALL_PREFIX": "${sourceDir}/build/install/${presetName}/Mandelbrot"
+            }
+        },
+        {
+            "name": "release-linux-x64-clang",
+            "displayName": "release-linux-x64-clang",
+            "description": "",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/bin/${presetName}",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_C_COMPILER": "clang",
+                "CMAKE_CXX_COMPILER": "clang++",
+                "CMAKE_INSTALL_PREFIX": "${sourceDir}/build/install/${presetName}/Mandelbrot"
+            }
+        },
+        
+        {
+            "name": "debug-linux-x64-gcc",
+            "displayName": "debug-linux-x64-gcc",
+            "description": "",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/bin/${presetName}",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_C_COMPILER": "gcc",
+                "CMAKE_CXX_COMPILER": "g++",
+                "CMAKE_INSTALL_PREFIX": "${sourceDir}/build/install/${presetName}/Mandelbrot"
+            }
+        },
+        {
+            "name": "debug-linux-x64-clang",
+            "displayName": "debug-linux-x64-clang",
+            "description": "",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/bin/${presetName}",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_C_COMPILER": "clang",
+                "CMAKE_CXX_COMPILER": "clang++",
+                "CMAKE_INSTALL_PREFIX": "${sourceDir}/build/install/${presetName}/Mandelbrot"
+            }
+        }
+    ]
+}
