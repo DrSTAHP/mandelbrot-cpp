@@ -28,6 +28,7 @@ private:
     void PollEvents();
 
     void Terminate();
+    bool m_bTerminated = false;
 public:
     CMandelbrotProgram();
     CMandelbrotProgram(const std::string &ProgramName, const int iWindowWidth, const int iWindowHeight);

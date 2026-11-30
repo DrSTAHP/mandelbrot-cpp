@@ -1,15 +1,17 @@
 #include <program.hpp>
 #include <SDL3/SDL.h>
 
+#include <imgui.h>
 #include <backends/imgui_impl_sdl3.h>
 #include <backends/imgui_impl_sdlgpu3.h>
-#include <imgui.h>
 
 #include <iostream>
 #include <stdexcept>
 
 #define PROGRAM_DEFAULT_WINDOW_WIDTH (int)1280
 #define PROGRAM_DEFAULT_WINDOW_HEIGHT (int)720
+
+#define PROGRAM_GPU_BACKEND_STRING "vulkan"
 
 bool IsDebugBuild()
 {
@@ -91,7 +93,7 @@ void CMandelbrotProgram::InitializeSubs()
     }
     SDL_SetWindowPosition(pWindow, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
 
-    SDL_GPUDevice *pGPUDevice = SDL_CreateGPUDevice(SDL_GPU_SHADERFORMAT_SPIRV, IsDebugBuild(), NULL);
+    SDL_GPUDevice *pGPUDevice = SDL_CreateGPUDevice(SDL_GPU_SHADERFORMAT_SPIRV, IsDebugBuild(), PROGRAM_GPU_BACKEND_STRING);
     if (!pGPUDevice)
     {
         throw std::runtime_error(
@@ -116,6 +118,23 @@ void CMandelbrotProgram::InitializeSubs()
     catch (std::exception &e)
     {
         throw e;
+    }
+
+    IMGUI_CHECKVERSION();
+    ImGui::CreateContext();
+
+    ImGuiIO &io = ImGui::GetIO();
+    io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
+
+    ImGui_ImplSDLGPU3_InitInfo imInitInfo = {};
+    imInitInfo.Device = pGPUDevice;
+    imInitInfo.ColorTargetFormat = SDL_GetGPUSwapchainTextureFormat(pGPUDevice, pWindow);
+    imInitInfo.MSAASamples = SDL_GPU_SAMPLECOUNT_1;
+    imInitInfo.SwapchainComposition = SDL_GPU_SWAPCHAINCOMPOSITION_SDR;
+    imInitInfo.PresentMode = SDL_GPU_PRESENTMODE_VSYNC;
+    if (!ImGui_ImplSDL3_InitForSDLGPU(pWindow) || !ImGui_ImplSDLGPU3_Init(&imInitInfo))
+    {
+        throw std::runtime_error("Failed to initialize the ImGui subsystem!");
     }
 }
 
@@ -190,63 +209,123 @@ void CMandelbrotProgram::Stop()
 
 void CMandelbrotProgram::Run()
 {
-    if(!IsInitialized())
+    if (!IsInitialized())
         throw std::runtime_error("The program is not initialized!\n");
 
     static SDL_Renderer *pRenderer = m_pRenderer.get();
     static SDL_Window *pWindow = m_pWindow.get();
-    if(!pRenderer || !pWindow)
+    static SDL_GPUDevice *pGPUDevice = m_pGPUDevice.get();
+    if (!pRenderer || !pWindow || !pGPUDevice)
     {
         throw std::runtime_error("m_pRenderer or m_pWindow is/are nullptr!\n");
     }
 
     while (IsRunning())
     {
-        SDL_SetRenderDrawColor(pRenderer, 0, 0 ,0, 255);
-        SDL_RenderClear(pRenderer);
-
-        SDL_RenderPresent(pRenderer);
-
         PollEvents();
+
+        ImGui_ImplSDLGPU3_NewFrame();
+        ImGui_ImplSDL3_NewFrame();
+        ImGui::NewFrame();
+        ImGui::ShowDemoWindow(); 
+
+        ImGui::Render();
+
+        SDL_GPUCommandBuffer *pCommandBuffer = SDL_AcquireGPUCommandBuffer(pGPUDevice); // Acquire a GPU command buffer
+        if (!pCommandBuffer)
+        {
+            throw std::runtime_error("pCommandBuffer is NULL!\n");
+        }
+
+        SDL_GPUTexture *pSwapchainTexture = nullptr;
+        if (!SDL_WaitAndAcquireGPUSwapchainTexture(pCommandBuffer, pWindow, &pSwapchainTexture, nullptr, nullptr))
+        {
+            throw std::runtime_error("Failed to acquire pSwapchainTexture!\n");
+        }
+
+        if (pSwapchainTexture)
+        {
+            ImDrawData *pDrawData = ImGui::GetDrawData();
+            if (!pDrawData)
+            {
+                throw std::runtime_error("pDrawData is nullptr!\n");
+            }
+            ImGui_ImplSDLGPU3_PrepareDrawData(pDrawData, pCommandBuffer);
+
+            // Setup and start a render pass
+            SDL_GPUColorTargetInfo target_info = {};
+            target_info.texture = pSwapchainTexture;
+            target_info.clear_color = SDL_FColor{0.f, 0.f, 0.f, 255.f};
+            target_info.load_op = SDL_GPU_LOADOP_CLEAR;
+            target_info.store_op = SDL_GPU_STOREOP_STORE;
+            target_info.mip_level = 0;
+            target_info.layer_or_depth_plane = 0;
+            target_info.cycle = false;
+
+            SDL_GPURenderPass *pRenderPass = SDL_BeginGPURenderPass(pCommandBuffer, &target_info, 1, nullptr);
+            if (!pRenderPass)
+            {
+                throw std::runtime_error("pRenderPass is NULL!\n");
+            }
+
+            ImGui_ImplSDLGPU3_RenderDrawData(pDrawData, pCommandBuffer, pRenderPass);
+            SDL_EndGPURenderPass(pRenderPass);
+        }
+
+        SDL_SubmitGPUCommandBuffer(pCommandBuffer);
     }
+
+    Terminate();
 }
 
 void CMandelbrotProgram::PollEvents()
 {
-    if(!IsInitialized())
+    if (!IsInitialized())
         throw std::runtime_error("The program is not initialized!\n");
-    
+
     SDL_Event event;
-    while(SDL_PollEvent(&event))
+    while (SDL_PollEvent(&event))
     {
-        switch(event.type)
+        ImGui_ImplSDL3_ProcessEvent(&event);
+        switch (event.type)
         {
-            case SDL_EVENT_QUIT:
-            case SDL_EVENT_WINDOW_CLOSE_REQUESTED:
-            case SDL_EVENT_WINDOW_DESTROYED:
-            case SDL_EVENT_TERMINATING:
-            {
-                Terminate();
-                break;
-            }
-            default:
-                break;
+        case SDL_EVENT_QUIT:
+        case SDL_EVENT_WINDOW_CLOSE_REQUESTED:
+        case SDL_EVENT_WINDOW_DESTROYED:
+        case SDL_EVENT_TERMINATING:
+        {
+            if (IsRunning())
+                Stop();
+            break;
+        }
+        default:
+            break;
         }
     }
 }
 
 void CMandelbrotProgram::Terminate()
 {
-    Stop();
-    
+    if(m_bTerminated)
+        return;
+
+    if (IsRunning())
+        Stop();
+
+    ImGui_ImplSDLGPU3_Shutdown();
+    ImGui_ImplSDL3_Shutdown();
+    ImGui::DestroyContext();
+
     m_pRenderer.release();
     m_pGPUDevice.release();
     m_pWindow.release();
 
     SDL_Quit();
+
+    m_bTerminated = true;
 }
 
 CMandelbrotProgram::~CMandelbrotProgram()
-{   
+{
     Terminate();
 }
