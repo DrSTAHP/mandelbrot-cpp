@@ -18,4 +18,4 @@ _Do **NOT** use GitHub's manual download!_ You need to clone this repository rec
 3. There are several build prefixes you may choose from. Each has a debug and release variant, as well as a couple of toolchains to choose from (with the exception of Windows being MinGW exclusive).
 Prompt **```cmake --build --list-presets```** to retrieve a list of them. After you've chosen the desired prefix, use **```cmake --prefix <your-chosen-prefix>```** to select it in the build system. This step is necessary only once after each individual prefix initialization. 
 
-4. Once you have selected the build prefix, prompt **```cmake --build --prefix <currently-selected-prefix> --target install```** to build the project and install it. You will find the properly installed build under the **`<root>/build/install/<built-prefix>/Mandelbrot`** directory.
+4. Once you have selected the build prefix, prompt **```cmake --build --prefix <currently-selected-prefix> --target install```** to build the project and install it. You will find the properly installed build under the **`<root>/build/install/<built-prefix>`** directory.
