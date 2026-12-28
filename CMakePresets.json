@@ -117,5 +117,43 @@
                 "CMAKE_BUILD_TYPE": "Release"
             }
         }
+    ],
+    "buildPresets": [
+        {
+            "name": "release-linux-x64-gcc",
+            "description": "",
+            "displayName": "",
+            "configurePreset": "release-linux-x64-gcc"
+        },
+        {
+            "name": "release-linux-x64-clang",
+            "description": "",
+            "displayName": "",
+            "configurePreset": "release-linux-x64-clang"
+        },
+        {
+            "name": "debug-linux-x64-gcc",
+            "description": "",
+            "displayName": "",
+            "configurePreset": "debug-linux-x64-gcc"
+        },
+        {
+            "name": "debug-linux-x64-clang",
+            "description": "",
+            "displayName": "",
+            "configurePreset": "debug-linux-x64-clang"
+        },
+        {
+            "name": "debug-windows-x64-mingw-gcc",
+            "description": "",
+            "displayName": "",
+            "configurePreset": "debug-windows-x64-mingw-gcc"
+        },
+        {
+            "name": "release-windows-x64-mingw-gcc",
+            "description": "",
+            "displayName": "",
+            "configurePreset": "release-windows-x64-mingw-gcc"
+        }
     ]
 }
