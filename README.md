@@ -7,7 +7,7 @@ This project requires the **`CMake`** build system package versioning **`>=3.10`
   - **MinGW** **x64** compiler toolchain supporting the **`C++20`** language standard;
   - The **`glslang`** _GLSL/HLSL_ to _SPIR-V_ shader compiler tool is provided in the **`<root>/thirdparty/glslang/bin`** directory **`(glslang.exe)`**;
 ### 3. Shared requirements:
-  - **64-bit compatible CPU**;
+  - **64-bit** compatible CPU;
   - **`Vulkan 1.x`** compatible GPU;
 # How to build and install
 
