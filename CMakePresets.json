@@ -8,6 +8,8 @@
             "generator": "Ninja",
             "binaryDir": "${sourceDir}/build/bin/${presetName}",
             "cacheVariables": {
+                "CMAKE_SYSTEM_NAME": "Linux",
+                "CMAKE_SYSTEM_PROCESSOR": "x86_64",
                 "CMAKE_BUILD_TYPE": "Release",
                 "CMAKE_C_COMPILER": "gcc",
                 "CMAKE_CXX_COMPILER": "g++",
@@ -21,13 +23,14 @@
             "generator": "Ninja",
             "binaryDir": "${sourceDir}/build/bin/${presetName}",
             "cacheVariables": {
+                "CMAKE_SYSTEM_NAME": "Linux",
+                "CMAKE_SYSTEM_PROCESSOR": "x86_64",
                 "CMAKE_BUILD_TYPE": "Release",
                 "CMAKE_C_COMPILER": "clang",
                 "CMAKE_CXX_COMPILER": "clang++",
                 "CMAKE_INSTALL_PREFIX": "${sourceDir}/build/install/${presetName}/Mandelbrot"
             }
         },
-        
         {
             "name": "debug-linux-x64-gcc",
             "displayName": "debug-linux-x64-gcc",
@@ -35,6 +38,8 @@
             "generator": "Ninja",
             "binaryDir": "${sourceDir}/build/bin/${presetName}",
             "cacheVariables": {
+                "CMAKE_SYSTEM_NAME": "Linux",
+                "CMAKE_SYSTEM_PROCESSOR": "x86_64",
                 "CMAKE_BUILD_TYPE": "Debug",
                 "CMAKE_C_COMPILER": "gcc",
                 "CMAKE_CXX_COMPILER": "g++",
@@ -48,10 +53,68 @@
             "generator": "Ninja",
             "binaryDir": "${sourceDir}/build/bin/${presetName}",
             "cacheVariables": {
+                "CMAKE_SYSTEM_NAME": "Linux",
+                "CMAKE_SYSTEM_PROCESSOR": "x86_64",
                 "CMAKE_BUILD_TYPE": "Debug",
                 "CMAKE_C_COMPILER": "clang",
                 "CMAKE_CXX_COMPILER": "clang++",
                 "CMAKE_INSTALL_PREFIX": "${sourceDir}/build/install/${presetName}/Mandelbrot"
+            }
+        },
+        {
+            "name": "debug-windows-x64-mingw-gcc",
+            "displayName": "debug-windows-x64-mingw-gcc",
+            "description": "",
+            "binaryDir": "${sourceDir}/build/bin/${presetName}",
+            "environment": {
+                "CPATH": "",
+                "C_INCLUDE_PATH": "",
+                "CPLUS_INCLUDE_PATH": "",
+                "OBJC_INCLUDE_PATH": "",
+                "PKG_CONFIG_PATH": "/usr/x86_64-w64-mingw32/lib/pkgconfig",
+                "PKG_CONFIG_LIBDIR": "/usr/x86_64-w64-mingw32/lib/pkgconfig"
+            },
+            "cacheVariables": {
+                "CMAKE_SYSTEM_NAME": "Windows",
+                "CMAKE_SYSTEM_PROCESSOR": "x86_64",
+                "CMAKE_INSTALL_PREFIX": "${sourceDir}/build/install/${presetName}/Mandelbrot",
+                "CMAKE_C_COMPILER": "x86_64-w64-mingw32-gcc",
+                "CMAKE_CXX_COMPILER": "x86_64-w64-mingw32-g++",
+                "CMAKE_RC_COMPILER": "x86_64-w64-mingw32-windres",
+                "CMAKE_FIND_ROOT_PATH": "/usr/x86_64-w64-mingw32",
+                "CMAKE_FIND_ROOT_PATH_MODE_PROGRAM": "NEVER",
+                "CMAKE_FIND_ROOT_PATH_MODE_LIBRARY": "ONLY",
+                "CMAKE_FIND_ROOT_PATH_MODE_INCLUDE": "ONLY",
+                "CMAKE_FIND_ROOT_PATH_MODE_PACKAGE": "ONLY",
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "release-windows-x64-mingw-gcc",
+            "displayName": "release-windows-x64-mingw-gcc",
+            "description": "",
+            "binaryDir": "${sourceDir}/build/bin/${presetName}",
+            "environment": {
+                "CPATH": "",
+                "C_INCLUDE_PATH": "",
+                "CPLUS_INCLUDE_PATH": "",
+                "OBJC_INCLUDE_PATH": "",
+                "PKG_CONFIG_PATH": "/usr/x86_64-w64-mingw32/lib/pkgconfig",
+                "PKG_CONFIG_LIBDIR": "/usr/x86_64-w64-mingw32/lib/pkgconfig"
+            },
+            "cacheVariables": {
+                "CMAKE_SYSTEM_NAME": "Windows",
+                "CMAKE_SYSTEM_PROCESSOR": "x86_64",
+                "CMAKE_INSTALL_PREFIX": "${sourceDir}/build/install/${presetName}/Mandelbrot",
+                "CMAKE_C_COMPILER": "x86_64-w64-mingw32-gcc",
+                "CMAKE_CXX_COMPILER": "x86_64-w64-mingw32-g++",
+                "CMAKE_RC_COMPILER": "x86_64-w64-mingw32-windres",
+                "CMAKE_FIND_ROOT_PATH": "/usr/x86_64-w64-mingw32",
+                "CMAKE_FIND_ROOT_PATH_MODE_PROGRAM": "NEVER",
+                "CMAKE_FIND_ROOT_PATH_MODE_LIBRARY": "ONLY",
+                "CMAKE_FIND_ROOT_PATH_MODE_INCLUDE": "ONLY",
+                "CMAKE_FIND_ROOT_PATH_MODE_PACKAGE": "ONLY",
+                "CMAKE_BUILD_TYPE": "Release"
             }
         }
     ]
