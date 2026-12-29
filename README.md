@@ -1,5 +1,5 @@
 # Requirements
-This project requires the **`CMake`** build system package versioning **`>=3.10`**, as well as the following packages/toolchains for the henceforth listed operating systems:
+This project requires the **`CMake`** build system package versioning **`>=4.5`**, as well as the following packages/toolchains for the henceforth listed operating systems:
 ### 1. Linux:
   - **`GCC`** or **`Clang`** compiler toolchain/s supporting the **`C++20`** language standard; 
   - **`glslang`** _GLSL/HLSL_ to _SPIR-V_ shader compiler tool;

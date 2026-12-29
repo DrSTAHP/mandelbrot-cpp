@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.10.0)
+cmake_minimum_required(VERSION 4.5.0)
 project(MANDELBROT_CPP VERSION 0.5.0 LANGUAGES C CXX)
 
 option(MANDELBROT_VENDORED "Use vendored libraries" ON)
