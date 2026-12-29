@@ -88,9 +88,11 @@ private:
     glm::dvec2 *m_pViewPos;
     double *m_pZoomFactor;
 
+    bool m_bAutoIter;
     bool m_bShowFPS;
     bool m_bShowViewPos;
     bool m_bShowZoom;
+    bool m_bShowIterations;
 
 protected:
     void Construct();
@@ -108,4 +110,5 @@ public:
     bool IsShowingFPS(Uint64 &iFPSCount);
     bool IsShowingViewPos(glm::dvec2 &vecViewPos);
     bool IsShowingZoomFactor(double &flZoomFactor);
+    bool IsShowingIterations(Uint32 &iIterCount);
 };
