@@ -339,7 +339,7 @@ bool CMandelbrotProgram::WasQuadBuffered()
 
 void CMandelbrotProgram::SetZoomFactor(const double flZoomFactor)
 {
-    m_flZoomFactor = flZoomFactor > DBL_EPSILON && flZoomFactor < DBL_MAX ? flZoomFactor : 1.0;
+    m_flZoomFactor = flZoomFactor > 0.0 && flZoomFactor < DBL_MAX ? flZoomFactor : 1.0;
 }
 
 const double CMandelbrotProgram::GetZoomFactor()
