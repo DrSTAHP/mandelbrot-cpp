@@ -258,7 +258,7 @@ Uint32 CSettingsMenu::GetIterCount()
 {
     if(m_bAutoIter && m_pZoomFactor)
     {
-        return static_cast<Uint32>(static_cast<double>(SETTINGS_AUTO_ITERATIONS_BASE) + (100.0 * glm::log(1.0 / *m_pZoomFactor)));
+        return *m_pZoomFactor < 1.0 ? static_cast<Uint32>(static_cast<double>(SETTINGS_AUTO_ITERATIONS_BASE) + (100.0 * glm::log(1.0 / *m_pZoomFactor))) : SETTINGS_AUTO_ITERATIONS_BASE;
     }
     return m_iIterCount;
 }
